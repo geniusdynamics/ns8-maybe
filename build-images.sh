@@ -26,7 +26,7 @@ container=$(buildah from scratch)
 # Reuse existing nodebuilder-maybe container, to speed up builds
 if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-maybe; then
 	echo "Pulling NodeJS runtime..."
-	buildah from --name nodebuilder-maybe -v "${PWD}:/usr/src:Z" docker.io/library/node:26.13.0-slim
+	buildah from --name nodebuilder-maybe -v "${PWD}:/usr/src:Z" docker.io/library/node:26.15.0-slim
 	buildah run nodebuilder-maybe sh -c "npm install -g corepack@${corepack_version} && corepack enable"
 fi
 
